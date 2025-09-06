@@ -60,6 +60,13 @@ interface CommandChecksumStore {
 	commands: Record<string, CommandChecksumEntry>;
 }
 
+interface CommandOptionData {
+	type: number;
+	name: string;
+	description: string;
+	required?: boolean;
+}
+
 export class GovBot {
 	client: Client;
 	cache: CacheService;
@@ -293,12 +300,15 @@ export class GovBot {
 			name: command.name,
 			description: command.description,
 			options:
-				command.options?.map((option) => ({
-					type: (option as any).type,
-					name: (option as any).name,
-					description: (option as any).description,
-					required: (option as any).required,
-				})) || [],
+				command.options?.map((option) => {
+					const optionData = option as unknown as CommandOptionData;
+					return {
+						type: optionData.type,
+						name: optionData.name,
+						description: optionData.description,
+						required: optionData.required,
+					};
+				}) || [],
 			defaultMemberPermissions: command.default_member_permissions,
 		};
 

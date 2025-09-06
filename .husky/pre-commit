@@ -1,4 +1,5 @@
 #!/bin/sh
+yarn biome ci .
 
 if command -v dotenvx 2>&1 >/dev/null
 then

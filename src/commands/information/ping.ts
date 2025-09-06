@@ -20,7 +20,7 @@ export class PingCommand implements CommandHandler {
 		const isProduction = process.env.NODE_ENV === "production" || __filename.includes("dist/");
 
 		if (isProduction) {
-            // Show a simplified response in production
+			// Show a simplified response in production
 			const startTime = performance.now();
 			await new Promise((resolve) => setTimeout(resolve, 1));
 			const endTime = performance.now();

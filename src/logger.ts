@@ -95,12 +95,12 @@ export class Logger {
 		if (context.length > maxLength) {
 			return `${context.substring(0, maxLength - 2)}..`;
 		}
-		
+
 		// Center the context name within the max length
 		const padding = maxLength - context.length;
 		const leftPad = Math.floor(padding / 2);
 		const rightPad = padding - leftPad;
-		return ' '.repeat(leftPad) + context + ' '.repeat(rightPad);
+		return " ".repeat(leftPad) + context + " ".repeat(rightPad);
 	}
 
 	private formatMessage(entry: LogEntry): string {
